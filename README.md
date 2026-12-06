@@ -73,9 +73,12 @@ claude mcp add mg-analytics-mcp -- uv --directory /absolute/path/to/mg-analytics
 Готовые аналитические сводки (дайджесты) по профилю — markdown-выжимки,
 сгенерированные LLM.
 
-### `get_group_messages(group_id, from_=None, to=None, limit=100)`
+### `get_group_messages(group_id, from_=None, to=None, limit=100, cursor=None)`
 
-Сырые сообщения группы за период из постоянного архива.
+Сырые сообщения группы за период из постоянного архива. Ответ пагинированный:
+`{items, hasMore, nextCursor}`. Если `hasMore=true`, вызови снова с
+`cursor=nextCursor`, чтобы получить следующую страницу. `limit` — размер
+страницы (дефолт 100, максимум 200).
 
 ## Обработка ошибок
 

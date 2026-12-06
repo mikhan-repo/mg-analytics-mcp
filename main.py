@@ -87,9 +87,11 @@ def get_digests(
 
 @mcp.tool(
     description=(
-        "Сырые сообщения конкретной группы за период (из постоянного архива).\n"
-        "Используй, когда нужно прочитать исходные сообщения, а не готовую выжимку.\n"
-        "group_id — из list_profiles (поле groups[].id). from/to — ISO 8601, опц."
+        "Сырые сообщения конкретной группы за период, СТРАНИЦАМИ. Возвращает "
+        "{items, hasMore, nextCursor}.\n"
+        "Если hasMore=true, вызови ещё раз с cursor=nextCursor, чтобы получить "
+        "следующую страницу.\n"
+        "limit — размер страницы (дефолт 100, максимум 200). group_id — из list_profiles."
     )
 )
 def get_group_messages(
@@ -97,11 +99,12 @@ def get_group_messages(
     from_: str | None = None,
     to: str | None = None,
     limit: int = 100,
+    cursor: int | None = None,
 ) -> str:
     return _request(
         "GET",
         f"/api/groups/{group_id}/messages",
-        {"from": from_, "to": to, "limit": limit},
+        {"from": from_, "to": to, "limit": limit, "cursor": cursor},
     )
 
 
