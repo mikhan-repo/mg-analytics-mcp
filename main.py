@@ -108,7 +108,9 @@ def get_digests(
 @mcp.tool(
     description=(
         "Сырые сообщения конкретной группы за период, СТРАНИЦАМИ. Возвращает "
-        "{items, hasMore, nextCursor}.\n"
+        "{items, hasMore, nextCursor, totalCount}.\n"
+        "totalCount — общее число сообщений за запрошенный период (не только в "
+        "этой странице), по нему можно понять, сколько всего страниц листать.\n"
         "Если hasMore=true, вызови ещё раз с cursor=nextCursor, чтобы получить "
         "следующую страницу.\n"
         "limit — размер страницы (дефолт 100, максимум 200). group_id — из list_profiles.\n"
